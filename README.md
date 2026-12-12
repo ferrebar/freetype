@@ -1,22 +1,24 @@
 # freetype
 
+[ferrebar/freetype](https://pkg.ferron-lang.dev/@ferrebar/freetype) · `anvil add ferrebar/freetype`
+
 Ferron bindings to the system FreeType 2 (`libfreetype`, 2.10 or newer),
 enough for a game to rasterize text: font faces from a file or from bytes,
 pixel sizes, glyphs rendered to 8-bit grayscale bitmaps, vertical metrics,
-and kerning. Part of [Ferrebar](https://github.com/ferrebar), the Ferron
-game framework. The generated `extern "C"` modules in `src/sys/` stay
+and kerning. Part of [Ferrebar](https://github.com/ferrebar), a modular framework for
+Ferron applications and games. The generated `extern "C"` modules in `src/sys/` stay
 inside the package; the safe layer over them is what other packages see.
 
 ## Use
 
-Add it to the `anvil.toml` of a package as a git dependency pinned by tag:
+Add this dependency to `anvil.toml`.
 
 ```toml
 [dependencies]
-freetype = { git = "https://github.com/ferrebar/freetype", tag = "v0.1.0" }
+freetype = { package = "ferrebar/freetype", version = "^0.1.0" }
 ```
 
-and import it as `freetype`. Programs using the package link the system
+Import it as `freetype`. Programs using the package link the system
 `libfreetype` (`[native] link` in this package's `anvil.toml`), so
 `cc -lfreetype` must find it (`libfreetype-dev` on Debian and Ubuntu,
 `freetype2` on Arch, `freetype-devel` on Fedora). Versions stay `v0.x` until

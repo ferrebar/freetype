@@ -3,6 +3,10 @@ name = "freetype"
 version = "0.1.0"
 ferron = ">=0.9.0-alpha.1"
 license = "MIT"
+description = "Rasterize glyphs and measure fonts in Ferron with the system FreeType 2 library."
+repository = "https://github.com/ferrebar/freetype"
+keywords = ["fonts", "freetype", "text"]
+include = ["src", "ffi.toml", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
 ffi = true
 
 [native]
